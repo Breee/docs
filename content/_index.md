@@ -1,8 +1,5 @@
 ---
 title: Breee Docs
 type: docs
+breadcrumbs: false
 ---
-
-Practical guides for declarative Linux workstations, GitOps-managed local services, and AI-assisted development.
-
-Choose **WOK**, **Stack**, or **AI** in the sidebar to get started.

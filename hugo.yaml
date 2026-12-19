@@ -19,17 +19,8 @@ markup:
 
 menu:
   main:
-    - name: WOK
-      pageRef: /wok
-      weight: 1
-    - name: Stack
-      pageRef: /stack
-      weight: 2
-    - name: AI
-      pageRef: /ai
-      weight: 3
     - name: Search
-      weight: 4
+      weight: 1
       params:
         type: search
     - name: GitHub
