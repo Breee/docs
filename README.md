@@ -1,4 +1,4 @@
-# Breee documentation
+# Breee wiki
 
 Central user documentation for:
 
@@ -6,7 +6,7 @@ Central user documentation for:
 - **[stack](https://github.com/Breee/stack):** a local kind cluster managed through Argo CD, with SSO, local TLS, and disposable KubeVirt VMs.
 - **[ai](https://github.com/Breee/ai):** OpenCode configuration, shared agents and skills, LiteLLM contexts, and local observability.
 
-The site uses [Hugo](https://gohugo.io/) and [Hextra](https://imfing.github.io/hextra/). Pushes to `main` build and deploy through GitHub Actions to **https://breee.github.io/docs/**.
+The site uses [Hugo](https://gohugo.io/) and [Hextra](https://imfing.github.io/hextra/). Pushes to `main` build and deploy through GitHub Actions to **https://breee.github.io/wiki/**.
 
 ## Edit
 

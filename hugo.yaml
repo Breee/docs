@@ -1,5 +1,5 @@
-baseURL: "https://breee.github.io/docs/"
-title: Breee Docs
+baseURL: "https://breee.github.io/wiki/"
+title: Breee Wiki
 defaultContentLanguage: en
 enableGitInfo: true
 
@@ -27,7 +27,7 @@ menu:
       params:
         type: search
     - name: GitHub
-      url: https://github.com/Breee/docs
+      url: https://github.com/Breee/wiki
       weight: 5
       params:
         icon: github
@@ -58,4 +58,4 @@ params:
       index: content
   editURL:
     enable: true
-    base: https://github.com/Breee/docs/edit/main/content
+    base: https://github.com/Breee/wiki/edit/main/content
