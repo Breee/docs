@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /stack/virtual-machines/
 title: Disposable virtual machines
 weight: 3
 ---

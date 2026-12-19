@@ -1,11 +1,13 @@
 ---
+aliases:
+  - /ai/observability/
 title: Local observability
 weight: 3
 ---
 
 The workspace provides a local Docker Compose stack with Traefik, Langfuse, ClickHouse, PostgreSQL, Redis, MinIO, OpenTelemetry, and Ollama components.
 
-It expects an external Docker network named `proxy`, supplied by the [Stack](/docs/stack/) workspace or an equivalent local ingress setup.
+It expects an external Docker network named `proxy`, supplied by the [Stack](/docs/docs/stack/) workspace or an equivalent local ingress setup.
 
 ```bash
 make up

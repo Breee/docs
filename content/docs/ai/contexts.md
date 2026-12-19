@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /ai/contexts/
 title: Contexts and models
 weight: 2
 ---

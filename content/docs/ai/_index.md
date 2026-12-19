@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /ai/
 title: AI
 weight: 3
 ---

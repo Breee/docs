@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /wok/vault/
 title: Vault and YubiKeys
 weight: 3
 ---

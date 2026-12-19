@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /wok/
 title: WOK
 weight: 1
 ---

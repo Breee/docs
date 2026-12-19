@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /wok/getting-started/
 title: Get started
 weight: 1
 ---

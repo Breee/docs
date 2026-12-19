@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /stack/services/
 title: Services and GitOps
 weight: 2
 ---

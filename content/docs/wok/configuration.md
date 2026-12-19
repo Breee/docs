@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /wok/configuration/
 title: Configuration
 weight: 2
 ---

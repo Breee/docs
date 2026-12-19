@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /stack/
 title: Stack
 weight: 2
 ---

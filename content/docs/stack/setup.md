@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /stack/setup/
 title: Set up the platform
 weight: 1
 ---

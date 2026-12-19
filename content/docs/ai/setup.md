@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /ai/setup/
 title: Set up the workspace
 weight: 1
 ---
