@@ -51,9 +51,6 @@ params:
   footer:
     displayCopyright: false
     displayPoweredBy: false
-  docs:
-    sidebar:
-      defaultOpen: true
   search:
     enable: true
     type: flexsearch
