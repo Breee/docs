@@ -1,7 +1,7 @@
 baseURL: "https://breee.github.io/docs/"
 title: Breee Docs
 defaultContentLanguage: en
-enableGitInfo: false
+enableGitInfo: true
 
 module:
   imports:
@@ -19,8 +19,11 @@ markup:
 
 menu:
   main:
-    - name: Search
+    - name: Documentation
+      pageRef: /docs
       weight: 1
+    - name: Search
+      weight: 2
       params:
         type: search
     - name: GitHub
@@ -48,6 +51,9 @@ params:
   footer:
     displayCopyright: false
     displayPoweredBy: false
+  docs:
+    sidebar:
+      defaultOpen: true
   search:
     enable: true
     type: flexsearch

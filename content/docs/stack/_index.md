@@ -1,8 +1,6 @@
 ---
 title: Stack
 weight: 2
-sidebar:
-  open: true
 ---
 
 Stack is a local GitOps platform: a kind cluster bootstrapped with Argo CD, local TLS and ingress, passkey-based SSO, model routing, and disposable virtual machines.

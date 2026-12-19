@@ -1,8 +1,6 @@
 ---
 title: AI
 weight: 3
-sidebar:
-  open: true
 ---
 
 The AI workspace collects shared OpenCode configuration, agents and skills, authenticated LiteLLM contexts, and local observability. It is a development toolkit, not a repository for model credentials.

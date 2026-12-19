@@ -1,8 +1,6 @@
 ---
 title: WOK
 weight: 1
-sidebar:
-  open: true
 ---
 
 WOK (Workstation Orchestration Kit) is a declarative Linux CLI for workstation tools, shell configuration, and optional hardware-protected secrets. Inspect changes with `plan` before applying them.
