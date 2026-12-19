@@ -1,1 +1,6 @@
-{{ define "main" }}{{ .RenderShortcodes }}{{ end }}
+{{ define "main" }}
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    {{ partial "sidebar.html" (dict "context" .) }}
+    <main id="content" class="hx:w-full hx:min-w-0">{{ .Content }}</main>
+  </div>
+{{ end }}
