@@ -14,11 +14,9 @@ metadata:
 spec:
   packages: [nano, tree, vim]
   hooks:
-    example:
-      beforeInstall:
-        - printf 'preparing example\n'
+    vim:
       afterInstall:
-        - printf 'installed example\n'
+        - vim --version
 ```
 
 ## Fields

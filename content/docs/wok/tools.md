@@ -18,11 +18,9 @@ spec:
     enabled: true
     upgrade: "30 0 * * *"
   hooks:
-    example:
-      beforeInstall:
-        - printf 'preparing example\n'
+    fzf:
       afterInstall:
-        - printf 'installed example\n'
+        - fzf --version
 ```
 
 ## Fields
