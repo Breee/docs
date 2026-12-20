@@ -3,48 +3,63 @@ aliases:
   - /wok/configuration/
 title: Configuration
 weight: 2
+description: How WOK loads YAML resources, validates them, and applies workstation changes.
 ---
 
-WOK reads YAML resources from `--config`, `WOK_CONFIG`, or the default `config/` directory. All resources use `apiVersion: config.wachter.sh/v1alpha1`. Validate edits before planning:
+WOK reads every `.yaml` and `.yml` file below the selected configuration directory, including subdirectories. Files are loaded in lexical path order. Each resource uses `apiVersion: config.wachter.sh/v1alpha1`, a supported `kind`, a valid `metadata.name`, and a `spec`.
 
 ```bash
 wok --config /path/to/config validate
+wok --config /path/to/config plan
+wok --config /path/to/config apply
 ```
 
-## Resources
+`--config` overrides `WOK_CONFIG`, which overrides the legacy `SETUP_CONFIG`. Without any of these, WOK reads `config/` relative to the current directory. Unknown fields and unsupported kinds fail validation.
 
-| Kind | Purpose |
-|---|---|
-| `Tools` | Uniget tools, system/user scope, install hooks, and upgrade cron |
-| `APTPackages` | Declared system APT packages and optional install hooks |
-| `Shell` | Starship, fzf, zoxide, `try`, `cdr`, Sofka, and Kubernetes shell integration |
-| `Aliases` | Named shell aliases |
-| `Vault` | Optional gocryptfs, Passage, and YubiKey integration |
+```mermaid
+flowchart LR
+    YAML["YAML resources"] --> Load["Load and validate"]
+    Load --> Plan["plan: inspect desired state"]
+    Plan --> Apply["apply: tools, APT, cron"]
+    Load --> Init["shell init bash: generate shell setup"]
+    Load --> Vault["vault commands: explicit secret lifecycle"]
+    Apply --> State["Ownership state"]
+```
 
-## Ownership and removal
+## Resource kinds
 
-Installed declared tools are adopted into WOK's local state. Removing a previously managed tool declaration uninstalls it on the next apply. Tools never declared or adopted by WOK are left alone. State lives under `$XDG_STATE_HOME/system-setup`, normally `~/.local/state/system-setup`, and is specific to the absolute configuration directory. Back it up with your configuration and preserve it when moving that directory.
+| Kind | Spec fields | Effect |
+|---|---|---|
+| [Tools](tools) | `scope`, `items`, `hooks`, `cron` | Uniget tools, ownership, install hooks, and managed upgrade cron |
+| [APTPackages](apt-packages) | `packages`, `hooks` | System APT packages and install hooks |
+| [Shell](shell) | `fzf`, `zoxide`, `tryDirectory`, `reposDirectory` | Bash integrations and `cdr` |
+| [Prompt](prompt) | `type`, `config` | Starship and its TOML configuration |
+| [Kubernetes](kubernetes) | `kubeconfigDirectory`, `kuberc`, `editor`, `completion`, `sofkaConfig` | Kubectl environment, completions, and Sofka views |
+| [Aliases](aliases) | Alias-to-command mapping | Managed Bash aliases |
+| [Vault](vault) | `encryptedDir`, `mountDir`, `unlockOnShellInit`, `passage` | gocryptfs, Passage, recipient policies, and optional shell integration |
 
-APT behavior is intentionally different: missing declared packages are installed, while removing a declaration only forgets ownership. WOK never removes APT packages, upgrades every package, or refreshes package indexes on its own.
+At most one resource of each kind is supported, except `Aliases`: multiple named `Aliases` resources are merged. Duplicate kind/name resources and duplicate aliases fail validation. The `metadata.name` identifies a resource; it does not change tool, package, or shell behavior.
 
-## Install hooks
+## Two execution paths
 
-Each tool or APT package can declare ordered `beforeInstall` and `afterInstall` Bash commands. They run only for missing items, not adoption or later upgrades. A failure stops apply without rollback; after an installation whose after-hook failed, the next apply resumes those hooks.
+`plan` and `apply` reconcile **Tools, APTPackages, and the Tools cron**. `apply` does not install shell settings, initialize a vault, or change shell startup files.
 
-Treat hooks as privileged code. The bundled Docker and `uidmap` hooks modify system groups, service links, and setuid bits.
-
-## Kubectl plugins
-
-Uniget supplies the standalone `krew` executable. Bootstrap the kubectl integration once, then install plugins:
+`Shell`, `Prompt`, `Kubernetes`, `Aliases`, and Vault shell options take effect when you evaluate the generated setup:
 
 ```bash
-krew install krew
-export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
-kubectl krew install virt
+eval "$(/absolute/path/to/wok --config /absolute/path/to/config shell init bash)"
 ```
 
-Persist the export in your shell startup file. Krew's plugins live in `~/.krew` and are separate from WOK's Uniget inventory and upgrade cron.
+Add that line to `~/.bashrc` to load it in new Bash sessions. Re-evaluate it after changing the resources. WOK prints the script; it never edits `.bashrc` for you.
 
-## Kubernetes shell integration
+## Ownership and state
 
-The `Shell` resource can build `KUBECONFIG` from non-hidden regular files in `~/.kube`, excluding `.aes` files, in filename order. It configures a declared `kuberc`, editor, and completions when available. It does not fetch or rewrite kubeconfig contents. Review duplicate-context precedence before using kubectl.
+WOK stores tool and APT ownership in `$XDG_STATE_HOME/system-setup/<configuration-id>.json`, normally below `~/.local/state/system-setup/`. The ID derives from the absolute configuration directory. Back up this state with the configuration and preserve the association when moving it.
+
+- Existing declared tools and packages are adopted.
+- Removing an adopted tool declaration uninstalls that tool on the next apply.
+- Removing an APT declaration only forgets ownership; WOK never removes the package.
+- Undeclared, never-adopted tools are not removed.
+- WOK uses `sudo -n` for system operations. Authenticate first with `sudo -v`; run WOK as your normal user, not `sudo wok`.
+
+See [Tools](tools) for scope restrictions and [APT packages](apt-packages) for package-specific behavior.
